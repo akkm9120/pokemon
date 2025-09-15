@@ -1,51 +1,54 @@
 export const Table = ({ pokemon }) => {
   return (
     <div className="pokemon-data">
-      <table>
-        <tbody>
+      <div className="pokemon-card">
+        <table>
+          <tbody>
+            <tr>
+              <td rowSpan="6" className="pokemon-image-cell">
+                <div className="pokemon-image-container">
+                  <img
+                    src={pokemon.sprites.front_default}
+                    alt={pokemon.name}
+                    loading="eager"
+                    className="pokemon-image"
+                  />
+                </div>
+              </td>
+              <th
+                colSpan="2"
+                className="pokemon-name-header"
+              >
+                {pokemon.name}
+              </th>
+            </tr>
           <tr>
-            <td rowSpan="6">
-              <img
-                src={pokemon.sprites.front_default}
-                alt={pokemon.name}
-                loading="eager"
-                style={{ width: "200px", height: "200px" }}
-              />
-            </td>
-            <th
-              colSpan="2"
-              style={{ textAlign: "", textTransform: "capitalize" }}
-            >
-              {pokemon.name}
-            </th>
-          </tr>
-          <tr>
-            <td>Type:</td>
-            <td>
+            <td className="data-label">Type:</td>
+            <td className="data-value">
               {pokemon.types.map((type, index) => (
-                <span key={index} className={`type ${type.type.name}`}>
+                <span key={index} className={`pokemon-type ${type.type.name}`}>
                   {type.type.name}
                 </span>
               ))}
             </td>
           </tr>
           <tr>
-            <td>Height:</td>
-            <td>{pokemon.height / 10} m</td>
+            <td className="data-label">Height:</td>
+            <td className="data-value">{pokemon.height / 10} m</td>
           </tr>
           <tr>
-            <td>Weight:</td>
-            <td>{pokemon.weight / 10} kg</td>
+            <td className="data-label">Weight:</td>
+            <td className="data-value">{pokemon.weight / 10} kg</td>
           </tr>
           <tr>
-            <td>Base Experience:</td>
-            <td>{pokemon.base_experience}</td>
+            <td className="data-label">Base Experience:</td>
+            <td className="data-value">{pokemon.base_experience}</td>
           </tr>
           <tr>
-            <td>Abilities:</td>
-            <td>
+            <td className="data-label">Abilities:</td>
+            <td className="data-value">
               {pokemon.abilities.map((ability, index) => (
-                <span key={index}>
+                <span key={index} className="ability-tag">
                   {ability.ability.name}
                   {index < pokemon.abilities.length - 1 ? ", " : ""}
                 </span>
@@ -54,6 +57,7 @@ export const Table = ({ pokemon }) => {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 };
